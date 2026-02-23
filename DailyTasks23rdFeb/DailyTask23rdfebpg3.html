@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task pg3</title>
+<style>
+.star{
+    font-size:25px;
+    cursor:pointer;
+    color:gray
+    }
+.active{
+    color:gold
+    }
+.box{
+    display:flex;
+    gap:10px
+}
+.plan{
+    border:1px solid;
+    padding:20px}
+</style>
+</head>
+<body>
+<h4>Q21: Create a search box that filters list items in real-time.</h4>
+<input onkeyup="search()" id="s">
+<ul id="items">
+<li>Apple</li>
+<li>Banana</li>
+<li>Mango</li>
+<li>Orange</li>
+</ul>
+
+<script>
+function search(){
+let v=s.value.toLowerCase();
+document.querySelectorAll("#items li").forEach(li=>{
+li.style.display=li.innerText.toLowerCase().includes(v)?"":"none";
+});
+}
+</script>
+
+<h4>Q22: Build a digital clock using JavaScript.</h4>
+<h2 id="clock"></h2>
+
+<script>
+setInterval(()=>{clock.innerText=new Date().toLocaleTimeString();},1000);
+</script>
+
+<h4>Q23: Create a typing effect animation.</h4>
+<p id="text"></p>
+
+<script>
+let msg="Welcome!";
+let i=0;
+function type(){
+if(i<msg.length)
+{
+    text.innerText+=msg[i];
+    i++;
+    setTimeout(type,100);
+}
+}
+type();
+</script>
+
+<h4>Q24: Build an accordion using JavaScript.</h4>
+<button onclick="toggle()">Show/Hide</button>
+<div id="content" style="display:none;">Hidden Content</div>
+
+<script>
+function toggle(){
+content.style.display=(content.style.display=="none")?"block":"none";
+}
+</script>
+
+<h4>Q25: Create a scroll-to-top button.</h4>
+<button onclick="topPage()" style="position:fixed;bottom:20px;right:20px;">Top</button>
+<div style="height:1000px;"></div>
+
+<script>
+function topPage(){window.scrollTo({top:0,behavior:"smooth"});}
+</script>
+
+<h4>Q26: Build a rating system (1–5 stars).</h4>
+<span class="star" onclick="rate(1)">★</span>
+<span class="star" onclick="rate(2)">★</span>
+<span class="star" onclick="rate(3)">★</span>
+<span class="star" onclick="rate(4)">★</span>
+<span class="star" onclick="rate(5)">★</span>
+
+<script>
+function rate(n){
+document.querySelectorAll(".star").forEach((s,i)=>{
+s.classList.toggle("active",i<n);
+});
+}
+</script>
+
+<h4>Q27: Create a form with real-time password strength indicator.</h4>
+<input type="password" id="p" onkeyup="check()">
+<p id="res"></p>
+
+<script>
+function check(){
+let v=p.value.length;
+res.innerText=v>8?"Strong":v>5?"Medium":"Weak";
+}
+</script>
+
+<h4>Q28: Create tabs (tab switching content).</h4>
+<button onclick="show('t1')">Tab1</button>
+<button onclick="show('t2')">Tab2</button>
+
+<div id="t1">Content 1</div>
+<div id="t2" style="display:none;">Content 2</div>
+
+<script>
+function show(id){
+t1.style.display="none";
+t2.style.display="none";
+document.getElementById(id).style.display="block";
+}
+</script>
+
+<h4>Q29: Build a responsive pricing table.</h4>
+<div class="box">
+<div class="plan">Basic ₹100</div>
+<div class="plan">Standard ₹200</div>
+<div class="plan">Premium ₹300</div>
+</div>
+
+<h4>Q30: Create an image preview before file upload.</h4>
+
+<input type="file" onchange="img.src=URL.createObjectURL(this.files[0])">
+<br><br>
+<img id="img" width="150">
+</body>
+</html>

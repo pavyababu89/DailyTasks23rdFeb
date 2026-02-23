@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task pg5</title>
+<style>
+.box{
+    border:1px solid #ccc;
+    padding:20px;
+    width:220px;
+    text-align:center;
+    border-radius:8px;
+}
+button{
+    padding:8px 15px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.form-box{
+    width:300px;
+    border:1px solid #ccc;
+    padding:20px;
+    border-radius:8px;
+}
+input,button{
+    width:100%;
+    padding:8px;
+    margin-top:10px;
+}
+button{
+    background:#28a745;
+    color:white;
+    border:none;
+    width:auto;          /* important */
+    display:inline-block;
+}
+#drag{
+    width:100px;
+    height:100px;
+    background:#ff4d4d;
+    cursor:grab;
+}
+#drop{
+    width:220px;
+    height:220px;
+    border:2px dashed #555;
+    margin-top:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.notes-container{
+    width:300px;
+}
+
+.notes-container input{
+    width:200px;       /* reduced width */
+    padding:6px;
+    margin-bottom:10px;
+}
+
+.notes-container button{
+    padding:6px 10px;
+    margin-left:5px;
+}
+
+.note{
+    margin-top:8px;
+}
+#time{
+    font-size:30px;
+    margin:10px 0;
+}
+.btn{
+    padding:8px 15px;
+    margin-right:8px;
+    border:none;
+    border-radius:5px;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+    width:auto;          /* important */
+    display:inline-block;
+}
+
+.btn:hover{
+    background:#0056b3;
+}
+.gallery-buttons{
+    margin-bottom:10px;
+}
+
+.filter-btn{
+    padding:6px 12px;
+    margin-right:5px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.filter-btn:hover{
+    background:#0056b3;
+}
+
+.gallery{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.gallery img{
+    width:150px;
+    height:100px;
+    object-fit:cover;
+}
+.faq{
+    border:1px solid #ccc;
+    padding:10px;
+    width:300px;
+}
+.dashboard{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    min-height:200px;
+}
+.sidebar{
+    background:#343a40;
+    color:white;
+    padding:20px;
+}
+.content{
+    padding:20px;
+    background:#f4f4f4;
+}
+.form-box{
+    width:300px;
+}
+
+.form-box input{
+    width:100%;
+    padding:6px;
+    margin-bottom:10px;
+}
+
+.submit-btn{
+    padding:7px 12px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#0056b3;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+}
+.list-container{
+    width:300px;
+    margin-bottom:10px;
+}
+
+.page-btn{
+    padding:6px 12px;
+    margin:3px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.page-btn:hover{
+    background:#0056b3;
+}
+</style>
+</head>
+<body>
+<h4>Q41: Build a mini e-commerce product page with add-to-cart count.</h4>
+<div class="box">
+    <p>Product Name</p>
+    <p>Cart: <span id="cart">0</span></p>
+    <button onclick="addCart()">Add to Cart</button>
+</div>
+
+<script>
+let count=0;
+function addCart(){
+    count++;
+    document.getElementById("cart").innerText=count;
+}
+</script>
+
+<h4>Q42: Create a multi-step registration form.</h4>
+<div class="form-box">
+<div id="step1">
+    Name: <input>
+    <button onclick="next()">Next</button>
+</div>
+
+<div id="step2" style="display:none;">
+    Email: <input>
+    <button onclick="prev()">Back</button>
+</div>
+</div>
+
+<script>
+function next(){
+    step1.style.display="none";
+    step2.style.display="block";
+}
+function prev(){
+    step1.style.display="block";
+    step2.style.display="none";
+}
+</script>
+
+<h4>Q43: Build a drag-and-drop box.</h4>
+<div id="drag" draggable="true"></div>
+<div id="drop">Drop Here</div>
+
+<script>
+drag.ondragstart=e=>e.dataTransfer.setData("text","drag");
+drop.ondragover=e=>e.preventDefault();
+drop.ondrop=e=>{
+    e.preventDefault();
+    drop.appendChild(drag);
+};
+</script>
+
+<h4>Q44: Create a notes app with edit and delete functionality.</h4>
+<div class="notes-container">
+    <input id="noteInput" placeholder="Enter note">
+    <button onclick="addNote()">Add</button>
+    <div id="notes"></div>
+</div>
+
+<script>
+function addNote(){
+    let text=document.getElementById("noteInput").value;
+    if(text==="") return;
+
+    let div=document.createElement("div");
+    div.className="note";
+    div.innerHTML = text +
+        " <button onclick='editNote(this)'>Edit</button>" +
+        " <button onclick='this.parentElement.remove()'>Delete</button>";
+
+    document.getElementById("notes").appendChild(div);
+    document.getElementById("noteInput").value="";
+}
+
+function editNote(btn){
+    let newText=prompt("Edit note", btn.parentElement.firstChild.textContent.trim());
+    if(newText!==null){
+        btn.parentElement.firstChild.textContent=newText;
+    }
+}
+</script>
+
+<h4>Q45: Build a stopwatch with start, pause, reset.</h4>
+<h2 id="time">0</h2>
+<button class="btn" onclick="start()">Start</button>
+<button class="btn" onclick="pause()">Pause</button>
+<button class="btn" onclick="reset()">Reset</button>
+
+<script>
+let t=0, interval;
+function start(){
+    interval=setInterval(()=>{time.innerText=++t;},1000);
+}
+function pause(){clearInterval(interval);}
+function reset(){clearInterval(interval);t=0;time.innerText=0;}
+</script>
+
+<h4>Q46: Create a filterable image gallery using buttons.</h4>
+<div class="gallery-buttons">
+    <button class="filter-btn" onclick="filterImages('all')">All</button>
+    <button class="filter-btn" onclick="filterImages('nature')">Nature</button>
+    <button class="filter-btn" onclick="filterImages('city')">City</button>
+</div>
+
+<div class="gallery">
+    <img src="fl1.jfif" class="nature">
+    <img src="fl2.jpg" class="Flower1">
+    <img src="fl3.webp" class="Flower2">
+    <img src="fl4.avif" class="Flower3">
+</div>
+
+<script>
+function filterImages(type){
+    let images=document.querySelectorAll(".gallery img");
+    images.forEach(img=>{
+        if(type==="all" || img.classList.contains(type)){
+            img.style.display="block";
+        }else{
+            img.style.display="none";
+        }
+    });
+}
+</script>
+
+<h4>Q47: Build a collapsible FAQ section.</h4>
+<div class="faq">
+<button onclick="toggle()">What is JavaScript?</button>
+<p id="ans" style="display:none;">JavaScript is a scripting language.</p>
+</div>
+
+<script>
+function toggle(){
+    ans.style.display=(ans.style.display=="none")?"block":"none";
+}
+</script>
+
+<h4>Q48: Create a responsive dashboard layout.</h4>
+<div class="dashboard">
+    <div class="sidebar">Menu</div>
+    <div class="content">Dashboard Content</div>
+</div>
+
+<h4>Q49: Build a form that prevents submit if validation fails.</h4>
+<form class="form-box" onsubmit="return validateForm()">
+    <input type="text" id="username" placeholder="Enter name">
+    <input type="email" id="email" placeholder="Enter email">
+    <button type="submit" class="submit-btn">Submit</button>
+    <p id="errorMsg" class="error"></p>
+</form>
+
+<script>
+function validateForm(){
+    let name=document.getElementById("username").value;
+    let email=document.getElementById("email").value;
+
+    if(name==="" || email===""){
+        document.getElementById("errorMsg").innerText="All fields are required";
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+<h4>Q50: Create a dynamic pagination system for a list.</h4>
+<div class="list-container" id="list"></div>
+
+<button class="page-btn" onclick="prevPage()">Previous</button>
+<button class="page-btn" onclick="nextPage()">Next</button>
+
+<script>
+let items=[];
+for(let i=1;i<=20;i++){
+    items.push("Item " + i);
+}
+
+let currentPage=1;
+let perPage=5;
+
+function showPage(){
+    let start=(currentPage-1)*perPage;
+    let end=start+perPage;
+    let data=items.slice(start,end);
+
+    document.getElementById("list").innerHTML=data.join("<br>");
+}
+
+function nextPage(){
+    if(currentPage < Math.ceil(items.length/perPage)){
+        currentPage++;
+        showPage();
+    }
+}
+
+function prevPage(){
+    if(currentPage>1){
+        currentPage--;
+        showPage();
+    }
+}
+
+showPage();
+</script>
+</body>
+</html>

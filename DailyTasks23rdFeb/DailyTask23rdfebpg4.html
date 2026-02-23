@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily task Pg4</title>
+<style>
+#side{
+    width:200px;
+    height:100vh;
+    background:#333;
+    color:white;
+    position:fixed;
+    left:-200px;
+    transition:0.3s;
+}
+.card{
+    width:150px;
+    padding:20px;
+    border:1px solid;
+    transition:0.3s
+}
+.card:hover{transform:scale(1.1)}
+footer{
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+</style>
+</head>
+<body>
+<h4>Q31: Build a BMI calculator with result display.</h4>
+<input id="h" placeholder="Height">
+<input id="w" placeholder="Weight">
+<button onclick="bmi()">Calculate</button>
+<p id="r"></p>
+
+<script>
+function bmi(){
+r.innerText="BMI: "+(w.value/(h.value*h.value)).toFixed(2);
+}
+</script>
+
+<h4>Q32: Create a countdown timer.</h4>
+<p id="t">10</p>
+<button onclick="start()">Start</button>
+
+<script>
+let c=10;
+function start(){
+let x=setInterval(()=>{
+c--;t.innerText=c;
+if(c==0)clearInterval(x);
+},1000);
+}
+</script>
+
+<h4>Q33: Build a sidebar that opens and closes.</h4>
+<button onclick="toggle()">Menu</button>
+<div id="side">Sidebar</div>
+
+<script>
+function toggle(){
+side.style.left=(side.style.left=="0px")?"-200px":"0px";
+}
+</script>
+
+<h4>Q34: Create a dynamic table where rows can be added.</h4>
+<input id="d">
+<button onclick="add()">Add</button>
+
+<table border="1" id="tb"><tr><th>Data</th></tr></table>
+
+<script>
+function add(){
+let r=tb.insertRow();
+r.insertCell(0).innerText=d.value;
+}
+</script>
+
+<h4>Q35: Create a form that stores data in localStorage.</h4>
+<input id="n">
+<button onclick="save()">Save</button>
+
+<script>
+function save(){
+localStorage.setItem("name",n.value);
+alert("Saved");
+}
+</script>
+
+<h4>Q36: Build a simple quiz app with score calculation.</h4>
+<p>5 + 5 = ?</p>
+<input id="a">
+<button onclick="check()">Submit</button>
+<p id="s"></p>
+
+<script>
+function check(){
+s.innerText=(a.value==10)?"Correct":"Wrong";
+}
+</script>
+
+<h4>Q37: Create a product card with hover animation.</h4>
+<div class="card">Product</div>
+
+<h4>Q38: Build a responsive footer with social icons.</h4>
+<footer>Follow us: 🌐 📘 📷</footer>
+
+<h4>Q39: Create a theme switcher with multiple colors.</h4>
+
+<button onclick="setColor('white')">Light</button>
+<button onclick="setColor('lightblue')">Blue</button>
+<button onclick="setColor('lightgreen')">Green</button>
+
+<script>
+function setColor(c){document.body.style.background=c;}
+</script>
+
+<h4>Q40: Build a live search suggestion box.</h4>
+<input id="search" onkeyup="show()">
+<ul id="list"></ul>
+
+<script>
+let arr=["Apple","Banana","Mango","Orange"];
+function show(){
+list.innerHTML="";
+arr.forEach(i=>{
+if(i.toLowerCase().includes(search.value.toLowerCase()))
+list.innerHTML+="<li>"+i+"</li>";
+});
+}
+</script>
+</body>
+</html>

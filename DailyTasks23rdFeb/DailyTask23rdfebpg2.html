@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Tasks Pg2</title>
+<style>
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+}
+.card{
+    background:#eee;
+    padding:20px;
+    text-align:center;
+}
+.dropdown{
+    position:relative;
+    display:inline-block;
+}
+.menu{
+    display:none;
+    position:absolute;
+    background:#eee;
+    padding:10px;}
+.dropdown:hover .menu{
+    display:block;
+    }
+header{
+    position:sticky;
+    top:0;
+    background:#333;
+    color:white;
+    padding:10px;
+    }
+</style>
+</head>
+<body>
+<h4>Q11: Create a responsive card layout using CSS Grid.</h4>
+<div class="grid">
+    <div class="card">Card 1</div>
+    <div class="card">Card 2</div>
+    <div class="card">Card 3</div>
+</div>
+
+<h4>Q12: Build a live character counter for a textarea.</h4>
+<textarea id="txt" onkeyup="count()"></textarea>
+<p id="c">0 characters</p>
+
+<script>
+function count(){
+    let l=document.getElementById("txt").value.length;
+    document.getElementById("c").innerText=l+" characters";
+}
+</script>
+
+<h4>Q13: Create a dropdown menu using only CSS.</h4>
+<div class="dropdown">
+<button>Menu</button>
+<div class="menu">
+<p>Option 1</p>
+<p>Option 2</p>
+<p>Option 3</p>
+</div>
+</div>
+
+<h4>Q14: Create a modal popup that opens on button click.</h4>
+<button onclick="openModal()">Open</button>
+
+<div id="modal" style="display:none;position:fixed;top:30%;left:40%;background:#fff;padding:20px;border:1px solid;">
+<p>Modal Content</p>
+<button onclick="closeModal()">Close</button>
+</div>
+
+<script>
+function openModal()
+{
+    document.getElementById("modal").style.display="block";
+}
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+    }
+</script>
+
+<h4>Q15: Build an image slider with next/previous buttons.</h4>
+<img id="slide" width="200">
+<br>
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+
+<script>
+let imgs=[
+"fl1.jfif",
+"fl2.jpg",
+"fl4.avif"
+];
+let i=0;
+document.getElementById("slide").src=imgs[i];
+function next(){
+    i=(i+1)%imgs.length;
+    slide.src=imgs[i];
+}
+function prev(){
+    i=(i-1+imgs.length)%imgs.length;
+    slide.src=imgs[i];}
+</script>
+
+<h4>Q16: Create a form that validates email format using JavaScript.</h4>
+<input id="email">
+<button onclick="check()">Check</button>
+<p id="msg"></p>
+
+<script>
+function check(){
+let e=email.value;
+let pattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+msg.innerText=pattern.test(e)?"Valid":"Invalid";
+}
+</script>
+
+<h4>Q17: Build a progress bar that increases when a button is clicked.</h4>
+
+<div style="width:200px;background:#ddd;">
+<div id="bar" style="width:0%;background:green;color:white;">0%</div>
+</div>
+<br>
+<button onclick="grow()">Increase</button>
+
+<script>
+let p=0;
+function grow(){
+if(p<100){
+    p+=10;
+    bar.style.width=p+"%";
+    bar.innerText=p+"%";}
+}
+</script>
+
+<h4>Q18: Create a sticky header using CSS.</h4>
+<header>Sticky Header</header>
+<div style="height:800px;">Scroll Content</div>
+
+<h4>Q19: Create a to-do list where users can add tasks.</h4>
+<input id="task">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+
+<script>
+function add(){
+let li=document.createElement("li");
+li.innerText=task.value;
+list.appendChild(li);
+}
+</script>
+
+<h4>Q20: Add delete functionality to the to-do list.</h4>
+<input id="task">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+
+<script>
+function add(){
+let li=document.createElement("li");
+li.innerText=task.value;
+li.onclick=function(){
+    li.remove();
+}
+list.appendChild(li);
+}
+</script>
+</body>
+</html>
